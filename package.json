@@ -1,0 +1,15 @@
+{
+  "name": "vier-gewinnt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && jasmine --config=jasmine.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "jasmine": "7.0.0",
+    "typescript": "^5.9.3"
+  }
+}
