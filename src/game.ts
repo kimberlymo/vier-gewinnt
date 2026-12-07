@@ -2,7 +2,7 @@ import { MAX_COLS, MAX_ROWS, Player, type GameState, type PlayingPlayer } from '
 
 export type MoveResult = 'continue' | 'won' | 'draw';
 
-export function playMove(state: GameState, column: number): MoveResult {
+export const playMove = (state: GameState, column: number): MoveResult => {
     if (
         !Number.isInteger(column) ||
         column < 0 ||
@@ -35,7 +35,7 @@ export function playMove(state: GameState, column: number): MoveResult {
     return 'continue';
 }
 
-function findOpenRow(state: GameState, column: number): number {
+const findOpenRow = (state: GameState, column: number): number => {
     for (let row = MAX_ROWS - 1; row >= 0; row--) {
         if (state.board[row][column] === Player.Empty) {
             return row;
@@ -45,12 +45,12 @@ function findOpenRow(state: GameState, column: number): number {
     return -1;
 }
 
-function hasFourInARow(
+const hasFourInARow = (
     board: GameState['board'],
     row: number,
     column: number,
     player: PlayingPlayer
-): boolean {
+): boolean => {
     const directions: ReadonlyArray<readonly [number, number]> = [
         [0, 1],
         [1, 0],
@@ -66,14 +66,14 @@ function hasFourInARow(
     });
 }
 
-function countInDirection(
+const countInDirection = (
     board: GameState['board'],
     row: number,
     column: number,
     rowStep: number,
     columnStep: number,
     player: PlayingPlayer
-): number {
+): number => {
     let count = 0;
     let currentRow = row + rowStep;
     let currentColumn = column + columnStep;

@@ -18,7 +18,7 @@ export interface GameState {
 
 export function createInitialGameState(): GameState {
     return {
-        board: Array.from({ length: MAX_ROWS }, () => Array<Player>(MAX_COLS).fill(Player.Empty)),
+        board: Array.from({ length: MAX_ROWS }, () => new Array<Player>(MAX_COLS).fill(Player.Empty)),
         currentPlayer: Player.Red,
         winner: null,
         isDraw: false

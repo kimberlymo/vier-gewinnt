@@ -1,0 +1,41 @@
+.board {
+    display: grid;
+    gap: clamp(0.35rem, 1.4vw, 0.75rem);
+    padding: clamp(0.6rem, 2vw, 1rem);
+    border: 1px solid #737373;
+    border-radius: 1rem;
+    background: #bfbfbf;
+    box-shadow: 0 1rem 2rem rgb(15 23 42 / 18%);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.35rem, 1.4vw, 0.75rem);
+}
+
+.field {
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slot {
+    width: 88%;
+    aspect-ratio: 1;
+    border: 1px solid #acabab;
+    border-radius: 50%;
+    background: #f8fafc;
+}
+
+.slot.red {
+    background: #ef4444;
+}
+
+.slot.blue {
+    background: #2563eb;
+}

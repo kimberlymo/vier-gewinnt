@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vier gewinnt</title>
   <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./board.css">
   <script type="module" src="board.js"></script>
 </head>
 
@@ -14,7 +15,17 @@
     <h1>Vier gewinnt</h1>
     <p id="game-status" aria-live="polite"></p>
     <div class="board" role="grid" aria-label="Spielbrett mit 7 Spalten und 6 Reihen"></div>
-    <button id="new-game" type="button">Neues Spiel</button>
+
+    <div class="game-actions">
+      <button id="new-game" type="button">Neues Spiel</button>
+      <button id="load-game" type="button">Spiel Laden vom Server</button>
+      <button id="save-game" type="button">Spiel Speichern vom Server</button>
+    </div>
+
+    <div class="storage-actions">
+      <button id="load-game-storage" type="button">Spiel Laden</button>
+      <button id="save-game-storage" type="button">Spiel Speichern</button>
+    </div>
   </main>
 </body>
 

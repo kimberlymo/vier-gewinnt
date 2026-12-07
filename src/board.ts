@@ -1,16 +1,20 @@
 import { playMove } from './game.js';
 import { Player, createInitialGameState } from './state.js';
+import { loadGameState, saveGameState, showRequestError } from './gameService.js';
+import { loadGameStateFromLocalStorage, saveGameStateToLocalStorage } from './api/storageHandler.js';
 
-const boardElement = document.querySelector<HTMLElement>('.board');
-const statusElement = document.querySelector<HTMLElement>('#game-status');
+const boardView = document.querySelector<HTMLElement>('.board');
+const statusView = document.querySelector<HTMLElement>('#game-status');
 const newGameButton = document.querySelector<HTMLButtonElement>('#new-game');
+const loadGameButton = document.querySelector<HTMLButtonElement>('#load-game');
+const saveGameButton = document.querySelector<HTMLButtonElement>('#save-game');
+const loadGameStorageButton = document.querySelector<HTMLButtonElement>('#load-game-storage');
+const saveGameStorageeButton = document.querySelector<HTMLButtonElement>('#save-game-storage');
 
-if (!boardElement || !statusElement || !newGameButton) {
-    throw new Error('Game view is missing a required element');
+if (!boardView || !statusView || !newGameButton || !loadGameButton || !saveGameButton || !loadGameStorageButton || !saveGameStorageeButton) {
+    throw new Error('Could not find required DOM elements');
 }
 
-const boardView = boardElement;
-const statusView = statusElement;
 let gameState = createInitialGameState();
 
 const showBoard = () => {
@@ -42,11 +46,8 @@ const renderField = (columnIndex: number, rowIndex: number, piece: Player): HTML
     field.addEventListener('click', () => makeMove(columnIndex));
 
     const slot = document.createElement('span');
-    slot.className = piece === Player.Red
-        ? 'slot red'
-        : piece === Player.Blue
-            ? 'slot blue'
-            : 'slot';
+    const isPieceBlue = piece === Player.Blue ? 'slot blue' : 'slot';
+    slot.className = piece === Player.Red ? 'slot red' : isPieceBlue;
     field.append(slot);
     return field;
 }
@@ -79,6 +80,43 @@ const getPlayerName = (player: Player): string => {
 newGameButton.addEventListener('click', () => {
     gameState = createInitialGameState();
     showBoard();
+});
+
+loadGameButton.addEventListener('click', async () => {
+    try {
+        gameState = await loadGameState();
+        showBoard();
+    } catch (error) {
+        showRequestError('Laden', statusView, error);
+    }
+});
+
+saveGameButton.addEventListener('click', async () => {
+    try {
+        await saveGameState(gameState);
+        statusView.textContent = 'Spiel gespeichert.';
+    } catch (error) {
+        showRequestError('Speichern', statusView, error);
+    }
+});
+
+loadGameStorageButton.addEventListener('click', () => {
+    try {
+        gameState = loadGameStateFromLocalStorage();
+        showBoard();
+        statusView.textContent = 'Spiel aus Local Storage geladen.';
+    } catch (error) {
+        showRequestError('Laden aus Local Storage', statusView, error);
+    }
+});
+
+saveGameStorageeButton.addEventListener('click', () => {
+    try {
+        saveGameStateToLocalStorage(gameState);
+        statusView.textContent = 'Spiel in Local Storage gespeichert.';
+    } catch (error) {
+        showRequestError('Speichern in Local Storage', statusView, error);
+    }
 });
 
 showBoard();

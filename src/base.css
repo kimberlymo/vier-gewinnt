@@ -30,34 +30,8 @@ h1 {
     font-weight: 600;
 }
 
-.board {
-    display: grid;
-    gap: clamp(0.35rem, 1.4vw, 0.75rem);
-    padding: clamp(0.6rem, 2vw, 1rem);
-    border: 1px solid #737373;
-    border-radius: 1rem;
-    background: #bfbfbf;
-    box-shadow: 0 1rem 2rem rgb(15 23 42 / 18%);
-}
-
-.row {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: clamp(0.35rem, 1.4vw, 0.75rem);
-}
-
-.field {
-    display: grid;
-    aspect-ratio: 1;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
-
 .field:focus-visible,
-#new-game:focus-visible {
+.game-actions button:focus-visible {
     outline: 3px solid #172554;
     outline-offset: 2px;
 }
@@ -66,9 +40,26 @@ h1 {
     cursor: default;
 }
 
-#new-game {
-    display: block;
-    margin: 1rem auto 0;
+.game-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.storage-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.storage-actions button {
+    background: #2563eb;
+}
+
+button {
+    width: 100%;
     padding: 0.6rem 1rem;
     border: 0;
     border-radius: 0.5rem;
@@ -76,20 +67,4 @@ h1 {
     color: #fff;
     font: inherit;
     cursor: pointer;
-}
-
-.slot {
-    width: 88%;
-    aspect-ratio: 1;
-    border: 1px solid #acabab;
-    border-radius: 50%;
-    background: #f8fafc;
-}
-
-.slot.red {
-    background: #ef4444;
-}
-
-.slot.blue {
-    background: #2563eb;
 }
