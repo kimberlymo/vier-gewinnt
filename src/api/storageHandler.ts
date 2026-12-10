@@ -1,18 +1,21 @@
 import { createInitialGameState, type GameState } from "../state.js";
 
+const STORAGE_KEY = 'connect4GameState';
+
 export const saveGameStateToLocalStorage = (gameState: GameState): void => {
     try {
         const serializedState = JSON.stringify(gameState);
-        localStorage.setItem('connect4GameState', serializedState);
+        localStorage.setItem(STORAGE_KEY, serializedState);
     } catch (error) {
-        console.error('Fehler beim Speichern des Spielzustands im Local Storage:', error);
-        throw new Error('Fehler beim Speichern des Spielzustands im Local Storage');
+        const errorMessage = 'Fehler beim Speichern des Spielzustands im Local Storage:';
+        console.error(errorMessage, error);
+        throw new Error(errorMessage);
     }
 }
 
 export const loadGameStateFromLocalStorage = (): GameState => {
     try {
-        const serializedState = localStorage.getItem('connect4GameState');
+        const serializedState = localStorage.getItem(STORAGE_KEY);
         if (serializedState === null) {
             console.warn('Kein gespeicherter Spielzustand im Local Storage gefunden');
             return createInitialGameState();
@@ -20,7 +23,8 @@ export const loadGameStateFromLocalStorage = (): GameState => {
         const gameState: GameState = JSON.parse(serializedState);
         return gameState;
     } catch (error) {
-        console.error('Fehler beim Laden des Spielzustands aus dem Local Storage:', error);
-        throw new Error('Fehler beim Laden des Spielzustands aus dem Local Storage');
+        const errorMessage = 'Fehler beim Laden des Spielzustands aus dem Local Storage:';
+        console.error(errorMessage, error);
+        throw new Error(errorMessage);
     }
 }

@@ -7,10 +7,10 @@ body {
     margin: 0;
     display: grid;
     place-items: center;
-    padding: 1.5rem;
+    padding: 20px;
     background: #f1f5f9;
     color: #172554;
-    font-family: system-ui, sans-serif;
+    font-family: sans-serif;
 }
 
 .game {
@@ -60,9 +60,9 @@ h1 {
 
 button {
     width: 100%;
-    padding: 0.6rem 1rem;
+    padding: 10px;
     border: 0;
-    border-radius: 0.5rem;
+    border-radius: 5px;
     background: #172554;
     color: #fff;
     font: inherit;

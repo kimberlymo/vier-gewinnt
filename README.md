@@ -7,7 +7,7 @@ Web-based Engineering (WBE) course at ZHAW.
 
 ## Author
 
-- **Kimberly Moorhouse** ([@kimberlymo](https://github.com/kimberlymo)) — sole developer
+- **Kimberly Moorhouse** ([@kimberlymo](https://github.com/kimberlymo))
 
 ## Development
 
