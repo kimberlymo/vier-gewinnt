@@ -1,43 +1,61 @@
-import { MAX_COLS, MAX_ROWS, Player, type GameState } from './state.js';
+import { MAX_COLS, MAX_ROWS, Player, type GameState, type Move } from './state.js';
 import { CONNECT4_API_KEY, CONNECT4_DATA_KEY } from './api/apiConfig.js';
 
 const dataUrl = `/api/data/${CONNECT4_DATA_KEY}?api-key=${encodeURIComponent(CONNECT4_API_KEY)}`;
 
-const isGameState = (value: unknown): value is GameState => {
-    if (typeof value !== 'object' || value === null) {
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === 'object' && value !== null;
+
+const isPlayingPlayer = (value: unknown): value is Player.Red | Player.Blue =>
+    value === Player.Red || value === Player.Blue;
+
+const isMove = (value: unknown): value is Move => {
+    if (!isRecord(value) || !isPlayingPlayer(value.player)) {
         return false;
     }
 
-    const candidate = value as Partial<GameState>;
-    return Array.isArray(candidate.board)
-        && candidate.board.length === MAX_ROWS
-        && candidate.board.every(row =>
-            Array.isArray(row)
-            && row.length === MAX_COLS
-            && row.every(cell => Object.values(Player).includes(cell))
-        )
-        && (candidate.currentPlayer === Player.Red || candidate.currentPlayer === Player.Blue)
-        && (candidate.winner === null || candidate.winner === Player.Red || candidate.winner === Player.Blue)
-        && typeof candidate.isDraw === 'boolean'
-        && Array.isArray(candidate.moves)
-        && candidate.moves.every(move =>
-            move !== null
-            && (move.player === Player.Red || move.player === Player.Blue)
-            && Number.isInteger(move.column)
-            && move.column >= 0
-            && move.column < MAX_COLS
-        );
-}
+    return typeof value.column === 'number'
+        && Number.isInteger(value.column)
+        && value.column >= 0
+        && value.column < MAX_COLS;
+};
 
-const ensureSuccessfulResponse = async (response: Response) => {
+const isBoard = (value: unknown): boolean =>
+    Array.isArray(value)
+    && value.length === MAX_ROWS
+    && value.every(row =>
+        Array.isArray(row)
+        && row.length === MAX_COLS
+        && row.every(cell =>
+            cell === Player.Empty
+            || cell === Player.Red
+            || cell === Player.Blue
+        )
+    );
+
+const isGameState = (value: unknown): value is GameState => {
+    if (!isRecord(value)) {
+        return false;
+    }
+
+    return isBoard(value.board)
+        && isPlayingPlayer(value.currentPlayer)
+        && (value.winner === null || isPlayingPlayer(value.winner))
+        && typeof value.isDraw === 'boolean'
+        && Array.isArray(value.moves)
+        && value.moves.every(isMove);
+};
+
+const ensureSuccessfulResponse = async (response: Response): Promise<void> => {
     if (response.ok) {
         return;
     }
 
     let detail = '';
+
     try {
         const body: unknown = await response.json();
-        if (typeof body === 'object' && body !== null && 'error' in body && typeof body.error === 'string') {
+        if (isRecord(body) && typeof body.error === 'string') {
             detail = `: ${body.error}`;
         }
     } catch {
@@ -45,7 +63,7 @@ const ensureSuccessfulResponse = async (response: Response) => {
     }
 
     throw new Error(`Serverantwort ${response.status}${detail}`);
-}
+};
 
 export const loadGameState = async (): Promise<GameState> => {
     const response = await fetch(dataUrl);
@@ -57,7 +75,7 @@ export const loadGameState = async (): Promise<GameState> => {
     }
 
     return loadedState;
-}
+};
 
 export const saveGameState = async (gameState: GameState): Promise<void> => {
     const response = await fetch(dataUrl, {
@@ -65,5 +83,6 @@ export const saveGameState = async (gameState: GameState): Promise<void> => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(gameState)
     });
+
     await ensureSuccessfulResponse(response);
-}
+};
