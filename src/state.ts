@@ -9,11 +9,17 @@ export enum Player {
 
 export type PlayingPlayer = Player.Red | Player.Blue;
 
+export interface Move {
+    player: PlayingPlayer;
+    column: number;
+}
+
 export interface GameState {
     board: Player[][];
     currentPlayer: PlayingPlayer;
     winner: PlayingPlayer | null;
     isDraw: boolean;
+    moves: Move[];
 }
 
 export function createInitialGameState(): GameState {
@@ -21,6 +27,7 @@ export function createInitialGameState(): GameState {
         board: Array.from({ length: MAX_ROWS }, () => new Array<Player>(MAX_COLS).fill(Player.Empty)),
         currentPlayer: Player.Red,
         winner: null,
-        isDraw: false
+        isDraw: false,
+        moves: []
     };
 }

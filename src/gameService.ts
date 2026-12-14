@@ -18,7 +18,15 @@ const isGameState = (value: unknown): value is GameState => {
         )
         && (candidate.currentPlayer === Player.Red || candidate.currentPlayer === Player.Blue)
         && (candidate.winner === null || candidate.winner === Player.Red || candidate.winner === Player.Blue)
-        && typeof candidate.isDraw === 'boolean';
+        && typeof candidate.isDraw === 'boolean'
+        && Array.isArray(candidate.moves)
+        && candidate.moves.every(move =>
+            move !== null
+            && (move.player === Player.Red || move.player === Player.Blue)
+            && Number.isInteger(move.column)
+            && move.column >= 0
+            && move.column < MAX_COLS
+        );
 }
 
 const ensureSuccessfulResponse = async (response: Response) => {
@@ -59,10 +67,3 @@ export const saveGameState = async (gameState: GameState): Promise<void> => {
     });
     await ensureSuccessfulResponse(response);
 }
-
-const showRequestError = (action: string, statusView: HTMLElement, error: unknown) => {
-    const message = error instanceof Error ? error.message : 'Unbekannter Fehler';
-    statusView.textContent = `${action} fehlgeschlagen: ${message}`;
-}
-
-export { showRequestError };

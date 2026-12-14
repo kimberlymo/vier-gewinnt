@@ -20,6 +20,7 @@ export const playMove = (state: GameState, column: number): MoveResult => {
 
     const player = state.currentPlayer;
     state.board[row][column] = player;
+    state.moves.push({ player, column });
 
     if (hasFourInARow(state.board, row, column, player)) {
         state.winner = player;

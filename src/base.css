@@ -1,5 +1,19 @@
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
+}
+
+:root {
+    --page-background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #172554;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --border-light: #e2e8f0;
+    --primary: #011030;
+    --primary-hover: #2c395d;
+    --focus: #93c5fd;
 }
 
 body {
@@ -8,63 +22,106 @@ body {
     display: grid;
     place-items: center;
     padding: 20px;
-    background: #f1f5f9;
-    color: #172554;
-    font-family: sans-serif;
+    background: var(--page-background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
 }
 
+.App,
 .game {
-    width: min(100%, 42rem);
+    width: min(100%, 700px);
 }
 
 h1 {
-    margin: 20px;
+    margin: 0 0 8px;
     text-align: center;
-    font-size: 40px;
+    font-size: 35px;
 }
 
 #game-status {
     min-height: 1.5em;
-    margin: 0 0 0.75rem;
+    margin: 0 0 12px;
     text-align: center;
     font-weight: 600;
 }
 
-.field:focus-visible,
-.game-actions button:focus-visible {
-    outline: 3px solid #172554;
+.game-actions,
+.storage-actions,
+.persistence-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.game-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button:not(.field) {
+    min-height: 42px;
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+button:not(.field):hover:not(:disabled) {
+    border-color: var(--text);
+    background: #041a38;
+    color: #ffffff;
+}
+
+button:not(.field):active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:not(.field):focus-visible {
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
+}
+
+button:not(.field):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .field:disabled {
     cursor: default;
 }
 
-.game-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 20px;
+#new-game {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #ffffff;
 }
 
-.storage-actions {
+#new-game:hover:not(:disabled) {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.persistence {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 30px;
+    gap: 12px;
+    margin: 20px 0;
 }
 
-.storage-actions button {
-    background: #2563eb;
+.persistence-group {
+    display: grid;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--surface);
 }
 
-button {
-    width: 100%;
-    padding: 10px;
-    border: 0;
-    border-radius: 5px;
-    background: #172554;
-    color: #fff;
-    font: inherit;
-    cursor: pointer;
+.persistence-label {
+    color: var(--muted);
+}
+
+.persistence-buttons button {
+    flex: 1;
 }
