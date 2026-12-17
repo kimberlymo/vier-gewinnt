@@ -12,6 +12,7 @@ export type PlayingPlayer = Player.Red | Player.Blue;
 export interface Move {
     player: PlayingPlayer;
     column: number;
+    row: number;
 }
 
 export interface GameState {

@@ -96,7 +96,7 @@ export const App = () => {
 
         // Reset the board state and current player if there was a last move
         if (lastMove) {
-            nextGameState.board.forEach(row => row[lastMove.column] = Player.Empty);
+            nextGameState.board[lastMove.row][lastMove.column] = Player.Empty;
             nextGameState.currentPlayer = lastMove.player;
             nextGameState.winner = null;
             nextGameState.isDraw = false;

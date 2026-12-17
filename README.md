@@ -8,7 +8,6 @@ Web-based Engineering (WBE) course at ZHAW.
 ## Team
 
 - **Kimberly Moorhouse** ([@kimberlymo](https://github.com/kimberlymo))
-- **Felix Bieri**: ([@felix-bieri](https://github.com/felix-bieri))
 
 ## Features
 
