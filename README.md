@@ -16,12 +16,9 @@ Web-based Engineering (WBE) course at ZHAW.
 - Save and load the game state in the browser's Local Storage.
 - Save and load the game state through the API server.
 - Multiple undo is not currently implemented.
+- Uses React useState to manage the game state
 
-## Implementation notes
-
-The game logic and browser interface are written in TypeScript. The browser
-interface updates the page directly; it does not use React or a state hook.
-Using a state hook was optional for the assignment.
+> [!NOTE] The server function (without localstorage) only works locally and not in GitHub Pages!
 
 ## Development
 
