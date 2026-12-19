@@ -15,7 +15,7 @@ Web-based Engineering (WBE) course at ZHAW.
 - Detect four-in-a-row wins and draws, and start a new game.
 - Save and load the game state in the browser's Local Storage.
 - Save and load the game state through the API server.
-- Multiple undo is not currently implemented.
+- Multiple undo's
 - Uses React useState to manage the game state
 
 > [!NOTE] The server function (without localstorage) only works locally and not in GitHub Pages!
